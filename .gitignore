@@ -39,3 +39,21 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel
+.env*
+
+# raw/unprocessed source photos (large camera originals — see scripts/process-images.js
+# for the pipeline that derives the small images actually used under public/images)
+public/images/*.CR2
+public/images/로고*.png
+public/images/캐릭터*.png
+public/images/발레*.JPG
+public/images/발레*.jpg
+public/images/요가*.JPG
+public/images/요가*.jpg
+public/images/수업*.png
+public/images/수업*.JPG
+public/images/수업*.jpg
+public/images/체험*.JPG
+public/images/애니메이션*.png
