@@ -4,41 +4,44 @@ import { motion, type Variants } from 'framer-motion';
 import { ArrowRight, Brain, Check, HeartHandshake, Scale, Sparkles, type LucideIcon } from 'lucide-react';
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.25, 0.1, 0.25, 1] } },
 };
 
 const stagger: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.12 } },
+  show: { transition: { staggerChildren: 0.1 } },
 };
 
 type Accent = 'sky' | 'rose' | 'indigo';
 
 const accentStyles: Record<
   Accent,
-  { badge: string; iconWrap: string; icon: string; cta: string; ring: string }
+  { badge: string; iconWrap: string; icon: string; cta: string; divider: string; stats: string }
 > = {
   sky: {
     badge: 'bg-gradient-to-r from-sky-500 to-blue-600',
-    iconWrap: 'bg-gradient-to-br from-sky-50 to-blue-100 ring-sky-100',
+    iconWrap: 'bg-gradient-to-br from-sky-50 to-blue-100 ring-sky-200/40',
     icon: 'text-sky-600',
-    cta: 'bg-slate-100 text-slate-800 hover:bg-slate-200',
-    ring: 'border-slate-100',
+    cta: 'bg-slate-900 text-white hover:bg-slate-800 hover:-translate-y-0.5',
+    divider: 'divide-slate-100',
+    stats: 'bg-slate-50/80',
   },
   rose: {
     badge: 'bg-gradient-to-r from-rose-500 to-pink-600',
-    iconWrap: 'bg-gradient-to-br from-rose-50 to-pink-100 ring-rose-100',
-    icon: 'text-rose-600',
-    cta: 'bg-gradient-to-b from-rose-600 to-pink-700 text-white shadow-md shadow-rose-900/25 hover:-translate-y-0.5 hover:shadow-lg',
-    ring: 'border-rose-200',
+    iconWrap: 'bg-gradient-to-br from-rose-50 to-pink-100 ring-rose-200/40',
+    icon: 'text-rose-500',
+    cta: 'bg-gradient-to-b from-rose-500 to-pink-700 text-white shadow-md shadow-rose-900/20 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-rose-900/30',
+    divider: 'divide-rose-100/60',
+    stats: 'bg-gradient-to-r from-rose-50/60 to-pink-50/60',
   },
   indigo: {
-    badge: 'bg-gradient-to-r from-indigo-600 to-blue-800',
-    iconWrap: 'bg-gradient-to-br from-indigo-50 to-indigo-100 ring-indigo-100',
+    badge: 'bg-gradient-to-r from-indigo-600 to-blue-700',
+    iconWrap: 'bg-gradient-to-br from-indigo-50 to-indigo-100 ring-indigo-200/40',
     icon: 'text-indigo-600',
-    cta: 'bg-gradient-to-r from-indigo-600 to-blue-800 text-white shadow-md shadow-indigo-900/25 hover:-translate-y-0.5 hover:shadow-lg',
-    ring: 'border-indigo-200',
+    cta: 'bg-gradient-to-r from-indigo-600 to-blue-700 text-white shadow-md shadow-indigo-900/20 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-900/30',
+    divider: 'divide-indigo-100/60',
+    stats: 'bg-gradient-to-r from-indigo-50/60 to-blue-50/60',
   },
 };
 
@@ -130,29 +133,33 @@ const plans: Plan[] = [
 
 export function PricingTable() {
   return (
-    <section id="pricing" className="relative scroll-mt-20 overflow-hidden px-6 py-24">
-      <div className="pointer-events-none absolute -left-20 top-10 h-72 w-72 rounded-full bg-rose-200/25 blur-3xl" />
-      <div className="pointer-events-none absolute right-0 bottom-0 h-80 w-80 rounded-full bg-indigo-200/25 blur-3xl" />
+    <section id="pricing" className="relative scroll-mt-20 overflow-hidden bg-gradient-to-b from-[#F5F7FF] via-white to-white px-6 py-28">
+      <div className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-rose-200/20 blur-[80px]" />
+      <div className="pointer-events-none absolute right-0 bottom-0 h-96 w-96 rounded-full bg-indigo-200/20 blur-[80px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 rounded-full bg-blue-200/15 blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl">
+        {/* Section header */}
         <motion.div
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
           variants={stagger}
-          className="mx-auto mb-14 max-w-2xl text-center"
+          className="mx-auto mb-16 max-w-2xl text-center"
         >
           <motion.span
             variants={fadeUp}
-            className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/60 px-4 py-1.5 text-sm font-semibold text-blue-700 shadow-sm backdrop-blur-xl"
+            className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200/50 bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700"
           >
-            <Sparkles size={16} /> 3단계 상품 라인업
+            <Sparkles size={14} className="text-blue-500" /> 3단계 상품 라인업
           </motion.span>
-          <motion.h2 variants={fadeUp} className="text-3xl font-black tracking-tight text-slate-900 md:text-4xl">
-            기관 규모에 맞춰 선택하는 가격 플랜
+          <motion.h2 variants={fadeUp} className="text-4xl font-black tracking-tight text-slate-900 md:text-5xl">
+            기관 규모에 맞춰 선택하는
+            <br />
+            <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">가격 플랜</span>
           </motion.h2>
-          <motion.p variants={fadeUp} className="mt-4 text-lg text-slate-500">
-            밸런스팩으로 시작해 아트케어팩, 스마트 아트&플레이까지 단계적으로 확장할 수 있습니다.
+          <motion.p variants={fadeUp} className="mt-5 text-lg leading-relaxed text-slate-500">
+            밸런스팩으로 시작해 아트케어팩, 스마트 아트&amp;플레이까지 단계적으로 확장할 수 있습니다.
           </motion.p>
         </motion.div>
 
@@ -170,53 +177,64 @@ export function PricingTable() {
                 key={plan.id}
                 variants={fadeUp}
                 whileHover={{ y: -8 }}
-                transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                className={`relative flex flex-col rounded-3xl border bg-white/80 p-7 shadow-sm backdrop-blur-xl transition-shadow ${
+                transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                className={`relative flex flex-col rounded-3xl border p-8 transition-shadow ${
                   plan.highlight
-                    ? `${a.ring} border-2 shadow-xl shadow-rose-900/10 lg:-translate-y-3`
-                    : 'border-slate-100 hover:shadow-lg'
+                    ? 'border-rose-200/70 bg-white shadow-2xl shadow-rose-900/8 lg:-translate-y-3'
+                    : 'border-slate-100 bg-white shadow-sm hover:shadow-lg hover:shadow-slate-900/6'
                 }`}
               >
+                {/* Highlight glow */}
+                {plan.highlight && (
+                  <div className="pointer-events-none absolute -inset-px rounded-3xl ring-1 ring-rose-300/40" />
+                )}
+
+                {/* Badge */}
                 {plan.badge && (
                   <span
-                    className={`absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-md ${a.badge}`}
+                    className={`absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full px-4 py-1 text-[11px] font-bold uppercase tracking-widest text-white shadow-md ${a.badge}`}
                   >
                     {plan.badge}
                   </span>
                 )}
 
-                <span className={`flex h-12 w-12 items-center justify-center rounded-2xl shadow-sm ring-1 ${a.iconWrap}`}>
+                {/* Icon */}
+                <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ring-1 ${a.iconWrap}`}>
                   <plan.icon size={24} className={a.icon} />
                 </span>
 
-                <h3 className="mt-4 text-xl font-bold text-slate-900">{plan.name}</h3>
-                <p className="mt-2 text-sm text-slate-500">{plan.tagline}</p>
+                <h3 className="mt-5 text-xl font-bold text-slate-900">{plan.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-500">{plan.tagline}</p>
 
-                <div className="mt-5 rounded-2xl bg-slate-50 p-4">
+                {/* Pricing block */}
+                <div className={`mt-5 rounded-2xl p-4 ${plan.highlight ? 'bg-rose-50/60 ring-1 ring-rose-100' : 'bg-slate-50/80'}`}>
                   <p className="text-xs font-semibold text-slate-400">이용료</p>
-                  <p className="mt-1 text-lg font-black text-slate-900">맞춤 견적 안내</p>
+                  <p className="mt-1 text-xl font-black text-slate-900">맞춤 견적 안내</p>
                   <p className="mt-0.5 text-xs text-slate-400">기관 규모·운영 형태에 따라 산정</p>
                 </div>
 
+                {/* Meta */}
                 <dl className="mt-5 space-y-2.5 border-t border-slate-100 pt-5">
                   {plan.meta.map((item) => (
                     <div key={item.label} className="flex items-center justify-between text-sm">
-                      <dt className="text-slate-400">{item.label}</dt>
+                      <dt className="font-medium text-slate-400">{item.label}</dt>
                       <dd className="font-semibold text-slate-700">{item.value}</dd>
                     </div>
                   ))}
                 </dl>
 
-                <ul className="mt-5 flex-1 space-y-3 border-t border-slate-100 pt-5">
+                {/* Features */}
+                <ul className="mt-5 flex-1 space-y-2.5 border-t border-slate-100 pt-5">
                   {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2 text-sm text-slate-600">
-                      <Check size={18} className={`mt-0.5 flex-none ${a.icon}`} />
+                    <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-600">
+                      <Check size={16} className={`mt-0.5 flex-none ${a.icon}`} />
                       {feature}
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-6 grid grid-cols-2 gap-2 rounded-2xl bg-slate-50 py-3">
+                {/* Stats */}
+                <div className={`mt-6 grid grid-cols-2 gap-2 rounded-2xl py-3.5 ${a.stats}`}>
                   {plan.stats.map((stat) => (
                     <div key={stat.label} className="text-center">
                       <p className="text-base font-black text-slate-900">{stat.value}</p>
@@ -229,7 +247,7 @@ export function PricingTable() {
                   href="#contact"
                   className={`mt-6 flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-center font-bold transition-all ${a.cta}`}
                 >
-                  상담 신청 <ArrowRight size={18} />
+                  상담 신청 <ArrowRight size={17} />
                 </a>
               </motion.div>
             );

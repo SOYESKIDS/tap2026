@@ -23,19 +23,19 @@ import {
 } from 'lucide-react';
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.25, 0.1, 0.25, 1] } },
 };
 
 const stagger: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.12 } },
+  show: { transition: { staggerChildren: 0.1 } },
 };
 
 const growthStats = [
-  { label: '창의성', value: 87, color: 'from-blue-400 to-blue-700' },
-  { label: '표현력', value: 92, color: 'from-sky-400 to-blue-600' },
-  { label: '참여도', value: 85, color: 'from-indigo-400 to-indigo-700' },
+  { label: '창의성', value: 87, color: 'from-blue-400 to-blue-600' },
+  { label: '표현력', value: 92, color: 'from-sky-400 to-blue-500' },
+  { label: '참여도', value: 85, color: 'from-indigo-400 to-indigo-600' },
   { label: '집중력', value: 90, color: 'from-blue-300 to-indigo-600' },
 ];
 
@@ -46,17 +46,17 @@ function DashboardPreview() {
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
 
-  const rotateX = useSpring(useTransform(mouseY, [0, 1], [9, -9]), {
-    stiffness: 150,
-    damping: 20,
+  const rotateX = useSpring(useTransform(mouseY, [0, 1], [10, -10]), {
+    stiffness: 140,
+    damping: 22,
   });
-  const rotateY = useSpring(useTransform(mouseX, [0, 1], [-9, 9]), {
-    stiffness: 150,
-    damping: 20,
+  const rotateY = useSpring(useTransform(mouseX, [0, 1], [-10, 10]), {
+    stiffness: 140,
+    damping: 22,
   });
   const glowX = useTransform(mouseX, [0, 1], [0, 100]);
   const glowY = useTransform(mouseY, [0, 1], [0, 100]);
-  const glowBackground = useMotionTemplate`radial-gradient(420px circle at ${glowX}% ${glowY}%, rgba(99,102,241,0.16), transparent 70%)`;
+  const glowBackground = useMotionTemplate`radial-gradient(480px circle at ${glowX}% ${glowY}%, rgba(99,102,241,0.14), transparent 65%)`;
 
   function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
     const rect = cardRef.current?.getBoundingClientRect();
@@ -73,48 +73,55 @@ function DashboardPreview() {
   return (
     <motion.div
       id="dashboard"
-      initial={{ opacity: 0, y: 30, scale: 0.96 }}
+      initial={{ opacity: 0, y: 40, scale: 0.94 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.7, ease: 'easeOut', delay: 0.2 }}
+      transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.15 }}
       className="relative scroll-mt-28"
-      style={{ perspective: 1400 }}
+      style={{ perspective: 1600 }}
     >
+      {/* Floating badge */}
       <motion.div
-        animate={{ y: [0, -8, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-5 right-6 z-20 flex items-center gap-2 rounded-full border border-white/60 bg-white/80 px-4 py-2 text-xs font-bold text-blue-600 shadow-lg shadow-blue-900/10 backdrop-blur-xl"
+        animate={{ y: [0, -10, 0] }}
+        transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute -top-5 right-6 z-20 flex items-center gap-2 rounded-full border border-white/70 bg-white/90 px-4 py-2 text-xs font-bold text-blue-600 shadow-lg shadow-blue-900/10 backdrop-blur-xl"
       >
-        <Sparkles size={14} /> AI 분석 완료
+        <span className="relative flex h-2 w-2">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-500" />
+        </span>
+        AI 분석 완료
+      </motion.div>
+
+      {/* Floating characters */}
+      <motion.div
+        animate={{ y: [0, -12, 0], rotate: [0, -5, 0] }}
+        transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -left-14 -top-12 z-20 hidden sm:block"
+      >
+        <Image src="/images/character-cat.png" alt="" width={100} height={120} className="h-28 w-auto drop-shadow-2xl" />
       </motion.div>
 
       <motion.div
-        animate={{ y: [0, -10, 0], rotate: [0, -4, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -left-12 -top-10 z-20 hidden sm:block"
+        animate={{ y: [0, 12, 0] }}
+        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+        className="pointer-events-none absolute -bottom-10 -right-12 z-20 hidden sm:block"
       >
-        <Image src="/images/character-cat.png" alt="" width={90} height={110} className="h-24 w-auto drop-shadow-xl" />
+        <Image src="/images/character-elephant.png" alt="" width={90} height={100} className="h-24 w-auto drop-shadow-2xl" />
       </motion.div>
 
-      <motion.div
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-        className="pointer-events-none absolute -bottom-8 -right-10 z-20 hidden sm:block"
-      >
-        <Image src="/images/character-elephant.png" alt="" width={80} height={90} className="h-20 w-auto drop-shadow-xl" />
-      </motion.div>
-
+      {/* Ambient glow behind card */}
       <div
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="absolute -inset-3 -z-10 rounded-[32px] bg-gradient-to-br from-blue-200/50 via-violet-200/30 to-emerald-200/20 blur-2xl"
+        className="absolute -inset-4 -z-10 rounded-[36px] bg-gradient-to-br from-blue-300/40 via-indigo-300/25 to-violet-300/20 blur-3xl"
       />
 
       <motion.div
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        className="relative overflow-hidden rounded-3xl border border-white/60 bg-white/70 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_32px_64px_-16px_rgba(30,64,175,0.22)] backdrop-blur-2xl"
+        className="relative overflow-hidden rounded-3xl border border-white/70 bg-white/80 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_24px_64px_rgba(30,64,175,0.16),0_48px_80px_rgba(15,23,42,0.06)] backdrop-blur-2xl"
       >
         <motion.div
           aria-hidden
@@ -122,28 +129,28 @@ function DashboardPreview() {
           style={{ background: glowBackground }}
         />
 
-        {/* window chrome */}
-        <div className="flex items-center gap-2 border-b border-white/50 bg-white/40 px-5 py-3 backdrop-blur-xl">
-          <span className="h-2.5 w-2.5 rounded-full bg-red-300" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
-          <span className="h-2.5 w-2.5 rounded-full bg-green-300" />
-          <span className="ml-3 text-xs font-medium text-slate-400">
+        {/* Window chrome */}
+        <div className="flex items-center gap-2 border-b border-slate-100/80 bg-white/50 px-5 py-3.5 backdrop-blur-sm">
+          <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+          <span className="ml-4 text-xs font-semibold text-slate-400 tracking-wide">
             소예키즈 성장 대시보드
           </span>
         </div>
 
-        <div className="relative space-y-6 p-6">
+        <div className="relative space-y-5 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs text-slate-400">이번 달 리포트</p>
-              <p className="font-bold text-slate-800">햇살반 · 이서윤 어린이</p>
+              <p className="text-xs font-medium text-slate-400">이번 달 리포트</p>
+              <p className="mt-0.5 font-bold text-slate-800">햇살반 · 이서윤 어린이</p>
             </div>
-            <span className="flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-600">
-              <Activity size={14} /> 활동 중
+            <span className="flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-600 ring-1 ring-blue-200/60">
+              <Activity size={12} /> 활동 중
             </span>
           </div>
 
-          {/* gauges */}
+          {/* Gauges */}
           <div className="grid grid-cols-2 gap-4">
             {growthStats.map((stat, i) => (
               <div key={stat.label}>
@@ -153,39 +160,39 @@ function DashboardPreview() {
                     <Counter value={stat.value} suffix="%" duration={1.2} />
                   </span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${stat.value}%` }}
                     transition={{ duration: 1, delay: 0.4 + i * 0.15, ease: 'easeOut' }}
-                    className={`h-full rounded-full bg-gradient-to-r shadow-[0_0_8px_rgba(37,99,235,0.4)] ${stat.color}`}
+                    className={`h-full rounded-full bg-gradient-to-r shadow-[0_0_6px_rgba(37,99,235,0.35)] ${stat.color}`}
                   />
                 </div>
               </div>
             ))}
           </div>
 
-          {/* weekly activity mini chart */}
+          {/* Weekly activity mini chart */}
           <div>
-            <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-              <BarChart3 size={14} /> 주간 활동 참여도
+            <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-400">
+              <BarChart3 size={13} /> 주간 활동 참여도
             </div>
-            <div className="flex h-16 items-end gap-2 border-b border-slate-100 pb-0.5">
+            <div className="flex h-14 items-end gap-1.5 border-b border-slate-100 pb-0.5">
               {weeklyActivity.map((value, i) => (
                 <motion.div
                   key={i}
                   initial={{ height: 0 }}
                   animate={{ height: `${value}%` }}
-                  transition={{ duration: 0.6, delay: 0.6 + i * 0.08, ease: 'easeOut' }}
-                  className="flex-1 rounded-t-full bg-gradient-to-t from-blue-300 via-blue-500 to-indigo-700 shadow-[0_0_10px_rgba(37,99,235,0.35)]"
+                  transition={{ duration: 0.6, delay: 0.6 + i * 0.07, ease: 'easeOut' }}
+                  className="flex-1 rounded-t-lg bg-gradient-to-t from-blue-400 via-blue-500 to-indigo-600 shadow-[0_0_8px_rgba(37,99,235,0.3)]"
                 />
               ))}
             </div>
           </div>
 
           {/* AI comment */}
-          <div className="flex gap-3 rounded-2xl bg-blue-50 p-4">
-            <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-800 text-white">
+          <div className="flex gap-3 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 p-4 ring-1 ring-blue-100">
+            <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-700 text-white shadow-md shadow-blue-900/20">
               <Brain size={16} />
             </span>
             <div>
@@ -200,9 +207,9 @@ function DashboardPreview() {
 
           <a
             href="/dashboard"
-            className="flex items-center justify-center gap-1 text-sm font-bold text-blue-600 hover:underline"
+            className="flex items-center justify-center gap-1 text-xs font-bold text-blue-600 hover:underline"
           >
-            전체 대시보드 보러가기 <ChevronRight size={16} />
+            전체 대시보드 보러가기 <ChevronRight size={14} />
           </a>
         </div>
       </motion.div>
@@ -212,19 +219,23 @@ function DashboardPreview() {
 
 export function Hero() {
   return (
-    <header className="relative overflow-hidden bg-gradient-to-b from-blue-50 via-white to-white">
+    <header className="relative overflow-hidden bg-gradient-to-b from-[#EAF0FF] via-[#F4F7FF] to-white">
+      {/* Dot grid */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]"
+        className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_65%_55%_at_50%_0%,black,transparent)]"
         style={{
-          backgroundImage: 'radial-gradient(circle, #93c5fd 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(circle, #2563eb 1px, transparent 1px)',
           backgroundSize: '28px 28px',
+          opacity: 0.1,
         }}
       />
-      <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-blue-200/40 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-violet-200/35 blur-3xl" />
-      <div className="pointer-events-none absolute left-1/3 top-10 h-56 w-56 rounded-full bg-emerald-200/25 blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-6 py-20 lg:grid-cols-2 lg:py-28">
+      {/* Gradient blobs */}
+      <div className="pointer-events-none absolute -top-48 right-0 h-[600px] w-[600px] rounded-full bg-blue-300/20 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-violet-300/20 blur-[80px]" />
+      <div className="pointer-events-none absolute left-1/3 top-16 h-64 w-64 rounded-full bg-sky-200/20 blur-3xl" />
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-6 py-20 lg:grid-cols-2 lg:py-32">
         {/* Left: copy */}
         <motion.div
           initial="hidden"
@@ -234,15 +245,15 @@ export function Hero() {
         >
           <motion.span
             variants={fadeUp}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/50 px-4 py-1.5 text-sm font-semibold text-blue-700 shadow-sm backdrop-blur-xl"
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200/50 bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700"
           >
-            <Sparkles size={16} />
+            <Sparkles size={14} className="text-blue-500" />
             AI 기반 미술·신체·키트 통합 교육 플랫폼
           </motion.span>
 
           <motion.h1
             variants={fadeUp}
-            className="text-4xl font-black leading-[1.15] tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.1] lg:text-6xl lg:leading-[1.05] lg:tracking-tighter"
+            className="text-5xl font-black leading-[1.07] tracking-tight text-slate-900 sm:text-6xl lg:text-7xl lg:tracking-tighter"
           >
             아이들의 꿈이
             <br />
@@ -255,7 +266,7 @@ export function Hero() {
 
           <motion.p
             variants={fadeUp}
-            className="mx-auto mt-6 max-w-md text-lg text-slate-500 lg:mx-0"
+            className="mx-auto mt-6 max-w-md text-lg leading-relaxed text-slate-500 lg:mx-0"
           >
             미술·신체·키트 활동과 AI 분석이 결합된 소예키즈 솔루션으로 우리 아이의
             창의성과 표현력, 참여도까지 한눈에 확인하세요.
@@ -263,15 +274,15 @@ export function Hero() {
 
           <motion.div
             variants={fadeUp}
-            className="mt-10 flex flex-col items-center gap-4 sm:flex-row lg:justify-start lg:items-center"
+            className="mt-10 flex flex-col items-center gap-3 sm:flex-row lg:justify-start"
           >
             <a
               href="#contact"
-              className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-b from-slate-800 to-slate-950 px-8 py-4 font-bold text-white shadow-lg shadow-slate-900/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-900/30 sm:w-auto"
+              className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-slate-900 px-8 py-4 font-bold text-white shadow-lg shadow-slate-900/25 transition-all hover:-translate-y-0.5 hover:bg-slate-800 hover:shadow-xl hover:shadow-slate-900/30 sm:w-auto"
             >
-              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
               <span className="relative">기관 도입 상담 신청</span>
-              <ArrowRight size={20} className="relative" />
+              <ArrowRight size={18} className="relative" />
             </a>
             <a
               href="#dashboard"
@@ -283,16 +294,16 @@ export function Hero() {
 
           <motion.div
             variants={fadeUp}
-            className="mt-10 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+            className="mt-9 flex flex-wrap items-center justify-center gap-2 lg:justify-start"
           >
-            <span className="flex items-center gap-2 rounded-full border border-white/50 bg-white/40 px-3.5 py-1.5 text-sm text-slate-600 shadow-sm backdrop-blur-xl">
-              <ShieldCheck size={16} className="text-blue-500" /> 안전한 아동 데이터 관리
+            <span className="flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-1.5 text-xs font-semibold text-slate-600 shadow-sm">
+              <ShieldCheck size={13} className="text-blue-500" /> 안전한 아동 데이터 관리
             </span>
-            <span className="flex items-center gap-2 rounded-full border border-white/50 bg-white/40 px-3.5 py-1.5 text-sm text-slate-600 shadow-sm backdrop-blur-xl">
-              <Users size={16} className="text-violet-500" /> 검증된 전문 강사진
+            <span className="flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-1.5 text-xs font-semibold text-slate-600 shadow-sm">
+              <Users size={13} className="text-violet-500" /> 검증된 전문 강사진
             </span>
-            <span className="flex items-center gap-2 rounded-full border border-white/50 bg-white/40 px-3.5 py-1.5 text-sm text-slate-600 shadow-sm backdrop-blur-xl">
-              <Brain size={16} className="text-emerald-500" /> AI 성장 리포트
+            <span className="flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-1.5 text-xs font-semibold text-slate-600 shadow-sm">
+              <Brain size={13} className="text-emerald-500" /> AI 성장 리포트
             </span>
           </motion.div>
         </motion.div>

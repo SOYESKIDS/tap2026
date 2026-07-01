@@ -36,13 +36,13 @@ import {
 } from 'lucide-react';
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.25, 0.1, 0.25, 1] } },
 };
 
 const stagger: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.12 } },
+  show: { transition: { staggerChildren: 0.1 } },
 };
 
 const navLinks = [
@@ -224,10 +224,10 @@ export default function Home() {
     <main className="min-h-screen bg-white text-slate-900">
       {/* Navbar */}
       <nav
-        className={`sticky top-0 z-50 border-b backdrop-blur-xl transition-all duration-300 ${
+        className={`sticky top-0 z-50 border-b transition-all duration-300 ${
           scrolled
-            ? 'border-slate-200/70 bg-white/70 shadow-lg shadow-slate-900/5'
-            : 'border-white/40 bg-white/40'
+            ? 'border-slate-200/50 bg-white/85 shadow-[0_1px_0_0_rgba(15,23,42,0.06)] backdrop-blur-2xl'
+            : 'border-transparent bg-white/20 backdrop-blur-md'
         }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
@@ -242,13 +242,13 @@ export default function Home() {
             />
           </a>
 
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden items-center gap-7 md:flex">
             {navLinks.map((link) =>
               link.href.startsWith('/') ? (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="group relative text-sm font-semibold text-slate-600 transition hover:text-blue-600"
+                  className="group relative text-sm font-semibold text-slate-600 transition hover:text-slate-900"
                 >
                   {link.label}
                   <span className="absolute -bottom-1.5 left-0 h-0.5 w-0 bg-blue-600 transition-all duration-300 group-hover:w-full" />
@@ -257,7 +257,7 @@ export default function Home() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="group relative text-sm font-semibold text-slate-600 transition hover:text-blue-600"
+                  className="group relative text-sm font-semibold text-slate-600 transition hover:text-slate-900"
                 >
                   {link.label}
                   <span className="absolute -bottom-1.5 left-0 h-0.5 w-0 bg-blue-600 transition-all duration-300 group-hover:w-full" />
@@ -269,7 +269,7 @@ export default function Home() {
           <div className="hidden md:block">
             <a
               href="#contact"
-              className="rounded-full bg-gradient-to-b from-blue-600 to-blue-800 px-6 py-2.5 text-sm font-bold text-white shadow-sm shadow-blue-900/20 transition-all hover:-translate-y-0.5 hover:shadow-md hover:shadow-blue-900/30"
+              className="rounded-full bg-slate-900 px-6 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-slate-800 hover:shadow-md hover:shadow-slate-900/20"
             >
               기관 도입 상담
             </a>
@@ -334,28 +334,30 @@ export default function Home() {
       <ProductsSection />
 
       {/* 실제 수업 현장 갤러리 */}
-      <section className="relative overflow-hidden bg-slate-950 py-24">
-        <div className="pointer-events-none absolute -left-20 top-0 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-violet-500/20 blur-3xl" />
+      <section className="grain-overlay relative overflow-hidden bg-[#070B1C] py-28">
+        <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-blue-600/15 blur-[100px]" />
+        <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-violet-600/15 blur-[100px]" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-600/10 blur-3xl" />
 
-        <div className="relative mx-auto max-w-6xl px-6">
+        <div className="relative mx-auto max-w-6xl px-6" style={{ zIndex: 2 }}>
           <motion.div
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.3 }}
             variants={stagger}
-            className="mx-auto mb-14 max-w-2xl text-center"
+            className="mx-auto mb-16 max-w-2xl text-center"
           >
             <motion.span
               variants={fadeUp}
-              className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-semibold text-blue-200 backdrop-blur-xl"
+              className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/8 px-4 py-1.5 text-sm font-semibold text-blue-300"
             >
-              <Camera size={16} /> 실제 수업 현장
+              <Camera size={14} /> 실제 수업 현장
             </motion.span>
-            <motion.h2 variants={fadeUp} className="text-3xl font-black tracking-tight text-white md:text-4xl">
-              화면 너머, 진짜 아이들의 성장이 있어요
+            <motion.h2 variants={fadeUp} className="text-4xl font-black tracking-tight text-white md:text-5xl">
+              화면 너머,
+              <br className="hidden sm:block" /> 진짜 아이들의 성장이 있어요
             </motion.h2>
-            <motion.p variants={fadeUp} className="mt-4 text-lg text-slate-400">
+            <motion.p variants={fadeUp} className="mt-5 text-lg leading-relaxed text-slate-400">
               밸런스·아트케어·스마트 아트&amp;플레이 수업이 실제로 진행되는 모습이에요.
             </motion.p>
           </motion.div>
@@ -371,20 +373,21 @@ export default function Home() {
               <motion.div
                 key={photo.title}
                 variants={fadeUp}
-                whileHover={{ y: -6 }}
-                className="group relative aspect-[3/4] overflow-hidden rounded-3xl border border-white/10 shadow-xl shadow-black/30"
+                whileHover={{ y: -8, scale: 1.02 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+                className="group relative aspect-[3/4] overflow-hidden rounded-3xl border border-white/8 shadow-2xl shadow-black/40"
               >
                 <Image
                   src={photo.src}
                   alt={photo.title}
                   fill
                   sizes="(max-width: 768px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-4">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070B1C] via-[#070B1C]/30 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5">
                   <p className="text-sm font-bold text-white">{photo.title}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-300">{photo.desc}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-400">{photo.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -393,10 +396,10 @@ export default function Home() {
       </section>
 
       {/* AI 성장 리포트 작동 방식 */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 py-24">
-        <div className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-violet-200/40 blur-3xl" />
-        <div className="pointer-events-none absolute right-0 top-1/3 h-96 w-96 rounded-full bg-blue-200/40 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-emerald-200/30 blur-3xl" />
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#F4F7FF] via-white to-[#F7F9FF] py-28">
+        <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-violet-200/30 blur-[100px]" />
+        <div className="pointer-events-none absolute right-0 top-1/3 h-[500px] w-[500px] rounded-full bg-blue-200/25 blur-[100px]" />
+        <div className="pointer-events-none absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-emerald-200/20 blur-3xl" />
 
         <div className="relative mx-auto max-w-6xl px-6">
           <motion.div
@@ -408,19 +411,19 @@ export default function Home() {
           >
             <motion.span
               variants={fadeUp}
-              className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/60 px-4 py-1.5 text-sm font-semibold text-blue-700 shadow-sm backdrop-blur-xl"
+              className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200/50 bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700"
             >
-              <Brain size={16} /> AI 성장 리포트
+              <Brain size={14} className="text-blue-500" /> AI 성장 리포트
             </motion.span>
             <motion.h2
               variants={fadeUp}
-              className="text-3xl font-black tracking-tight text-slate-900 md:text-4xl"
+              className="text-4xl font-black tracking-tight text-slate-900 md:text-5xl"
             >
               50분 수업 한 번이 데이터가 되고,
               <br />
-              데이터는 리포트가 됩니다
+              <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">데이터는 리포트가 됩니다</span>
             </motion.h2>
-            <motion.p variants={fadeUp} className="mt-4 text-lg text-slate-500">
+            <motion.p variants={fadeUp} className="mt-5 text-lg leading-relaxed text-slate-500">
               AI 소예가 리딩하는 5단계 수업 흐름으로, 현장의 작은 기록이 모여
               우리 아이만의 성장 곡선을 그려냅니다.
             </motion.p>
@@ -432,7 +435,7 @@ export default function Home() {
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
             variants={stagger}
-            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5"
+            className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5"
           >
             {reportSteps.map((step, i) => {
               const accent = accentStyles[step.color];
@@ -440,19 +443,20 @@ export default function Home() {
                 <motion.div
                   key={step.title}
                   variants={fadeUp}
-                  whileHover={{ y: -6 }}
-                  className="relative rounded-3xl border border-white/60 bg-white/70 p-8 shadow-lg shadow-slate-900/5 backdrop-blur-xl transition-shadow hover:shadow-xl"
+                  whileHover={{ y: -8 }}
+                  transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+                  className="relative rounded-3xl border border-slate-100 bg-white p-7 shadow-sm transition-shadow hover:shadow-lg hover:shadow-slate-900/6"
                 >
-                  <span className="absolute -top-4 left-8 flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-sm font-bold text-white shadow-md">
+                  <span className="absolute -top-4 left-7 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-slate-700 to-slate-950 text-sm font-bold text-white shadow-md">
                     {i + 1}
                   </span>
-                  <span className={`absolute -top-3 right-6 rounded-full px-2.5 py-1 text-xs font-bold ${accent.chip}`}>
+                  <span className={`absolute -top-3 right-5 rounded-full px-2.5 py-1 text-xs font-bold ${accent.chip}`}>
                     {step.time}
                   </span>
-                  <div className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${accent.iconBg}`}>
-                    <step.icon size={24} className={accent.icon} />
+                  <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-2xl ${accent.iconBg}`}>
+                    <step.icon size={22} className={accent.icon} />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900">{step.title}</h3>
+                  <h3 className="font-bold text-slate-900">{step.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-500">{step.desc}</p>
                 </motion.div>
               );
@@ -465,7 +469,7 @@ export default function Home() {
             whileInView="show"
             viewport={{ once: true }}
             variants={fadeUp}
-            className="mt-16 text-center text-sm font-bold text-slate-400"
+            className="mt-16 text-center text-xs font-bold uppercase tracking-widest text-slate-400"
           >
             AI 분석 정확도
           </motion.p>
@@ -474,7 +478,7 @@ export default function Home() {
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
             variants={stagger}
-            className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
           >
             {aiAccuracyStats.map((stat) => {
               const accent = accentStyles[stat.color];
@@ -482,13 +486,13 @@ export default function Home() {
                 <motion.div
                   key={stat.title}
                   variants={fadeUp}
-                  className="flex items-center gap-3 rounded-2xl border border-white/60 bg-white/70 px-5 py-4 shadow-md shadow-slate-900/5 backdrop-blur-xl"
+                  className="flex items-center gap-3.5 rounded-2xl border border-slate-100 bg-white px-5 py-4 shadow-sm"
                 >
-                  <span className={`flex h-10 w-10 flex-none items-center justify-center rounded-xl ${accent.iconBg}`}>
+                  <span className={`flex h-11 w-11 flex-none items-center justify-center rounded-2xl ${accent.iconBg}`}>
                     <stat.icon size={22} className={accent.icon} />
                   </span>
                   <div>
-                    <p className="text-base font-black text-slate-900">
+                    <p className="text-xl font-black text-slate-900">
                       <Counter value={stat.value} suffix="%" />
                     </p>
                     <span className="text-xs font-semibold text-slate-500">{stat.title}</span>
@@ -501,9 +505,9 @@ export default function Home() {
       </section>
 
       {/* 핵심 가치 / 차별화 */}
-      <section className="relative overflow-hidden px-6 py-24">
-        <div className="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-amber-200/30 blur-3xl" />
-        <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-blue-200/30 blur-3xl" />
+      <section className="relative overflow-hidden px-6 py-28">
+        <div className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-amber-200/20 blur-[100px]" />
+        <div className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-blue-200/20 blur-[100px]" />
 
         <div className="relative mx-auto max-w-6xl">
           <motion.div
@@ -515,17 +519,19 @@ export default function Home() {
           >
             <motion.span
               variants={fadeUp}
-              className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/60 px-4 py-1.5 text-sm font-semibold text-blue-700 shadow-sm backdrop-blur-xl"
+              className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200/50 bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700"
             >
-              <Award size={16} /> 핵심 가치 / 차별화
+              <Award size={14} className="text-blue-500" /> 핵심 가치 / 차별화
             </motion.span>
             <motion.h2
               variants={fadeUp}
-              className="text-3xl font-black tracking-tight text-slate-900 md:text-4xl"
+              className="text-4xl font-black tracking-tight text-slate-900 md:text-5xl"
             >
-              데이터 기반 개인화 지도, 교사 업무 경감,
+              데이터 기반 개인화 지도,
               <br />
-              학부모 신뢰 증대를 동시에
+              교사 업무 경감, 학부모 신뢰 증대를
+              <br />
+              <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">동시에</span>
             </motion.h2>
           </motion.div>
 
@@ -542,17 +548,19 @@ export default function Home() {
                 <motion.div
                   key={value.title}
                   variants={fadeUp}
-                  whileHover={{ y: -8 }}
-                  className="rounded-3xl border border-white/60 bg-white/70 p-8 text-center shadow-lg shadow-slate-900/5 backdrop-blur-xl transition-shadow hover:shadow-xl"
+                  whileHover={{ y: -10 }}
+                  transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+                  className="rounded-3xl border border-slate-100 bg-white p-8 text-center shadow-sm transition-shadow hover:shadow-xl hover:shadow-slate-900/6"
                 >
-                  <div className={`mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${accent.iconBg}`}>
-                    <value.icon size={24} className={accent.icon} />
+                  <div className={`mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl ${accent.iconBg}`}>
+                    <value.icon size={26} className={accent.icon} />
                   </div>
-                  <h3 className="font-bold text-slate-900">{value.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-500">{value.desc}</p>
-                  <p className={`mt-5 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-bold ${accent.chip}`}>
-                    {value.stat} {value.statLabel}
-                  </p>
+                  <h3 className="text-lg font-bold text-slate-900">{value.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-500">{value.desc}</p>
+                  <div className="mt-6 flex flex-col items-center gap-1">
+                    <span className={`text-4xl font-black ${accent.icon}`}>{value.stat}</span>
+                    <span className="text-xs font-semibold text-slate-400">{value.statLabel}</span>
+                  </div>
                 </motion.div>
               );
             })}
@@ -561,9 +569,9 @@ export default function Home() {
       </section>
 
       {/* 신뢰 섹션 */}
-      <section className="relative overflow-hidden bg-slate-50/60 px-6 py-24">
-        <div className="pointer-events-none absolute left-1/4 top-0 h-72 w-72 rounded-full bg-emerald-200/30 blur-3xl" />
-        <div className="pointer-events-none absolute right-10 bottom-10 h-80 w-80 rounded-full bg-violet-200/30 blur-3xl" />
+      <section className="relative overflow-hidden bg-[#F7F9FF] px-6 py-28">
+        <div className="pointer-events-none absolute left-1/4 top-0 h-80 w-80 rounded-full bg-emerald-200/20 blur-[100px]" />
+        <div className="pointer-events-none absolute right-10 bottom-10 h-96 w-96 rounded-full bg-violet-200/20 blur-[100px]" />
 
         <div className="relative mx-auto max-w-6xl">
           <motion.div
@@ -575,17 +583,17 @@ export default function Home() {
           >
             <motion.span
               variants={fadeUp}
-              className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/60 px-4 py-1.5 text-sm font-semibold text-blue-700 shadow-sm backdrop-blur-xl"
+              className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200/50 bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700"
             >
-              <ShieldCheck size={16} /> 신뢰와 안전
+              <ShieldCheck size={14} className="text-blue-500" /> 신뢰와 안전
             </motion.span>
             <motion.h2
               variants={fadeUp}
-              className="text-3xl font-black tracking-tight text-slate-900 md:text-4xl"
+              className="text-4xl font-black tracking-tight text-slate-900 md:text-5xl"
             >
               안전과 신뢰를 최우선으로 합니다
             </motion.h2>
-            <motion.p variants={fadeUp} className="mt-4 text-lg text-slate-500">
+            <motion.p variants={fadeUp} className="mt-5 text-lg leading-relaxed text-slate-500">
               검증된 강사진과 인증된 기업 역량으로 우리 아이를 만납니다.
             </motion.p>
           </motion.div>
@@ -603,11 +611,12 @@ export default function Home() {
                 <motion.div
                   key={badge.title}
                   variants={fadeUp}
-                  whileHover={{ y: -6 }}
-                  className="rounded-3xl border border-white/60 bg-white/70 p-6 shadow-lg shadow-slate-900/5 backdrop-blur-xl transition-shadow hover:shadow-xl"
+                  whileHover={{ y: -8 }}
+                  transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+                  className="rounded-3xl border border-white bg-white p-7 shadow-sm transition-shadow hover:shadow-lg hover:shadow-slate-900/6"
                 >
-                  <div className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${accent.iconBg}`}>
-                    <badge.icon size={24} className={accent.icon} />
+                  <div className={`mb-5 flex h-13 w-13 items-center justify-center rounded-2xl ${accent.iconBg}`}>
+                    <badge.icon size={26} className={accent.icon} />
                   </div>
                   <h3 className="font-bold text-slate-900">{badge.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-500">{badge.desc}</p>
@@ -621,18 +630,20 @@ export default function Home() {
             whileInView="show"
             viewport={{ once: true, amount: 0.3 }}
             variants={fadeUp}
-            className="mx-auto mt-12 max-w-2xl rounded-3xl border border-white/60 bg-white/60 p-8 text-center shadow-lg shadow-slate-900/5 backdrop-blur-xl"
+            className="mx-auto mt-12 max-w-2xl rounded-3xl border border-white bg-white p-10 text-center shadow-sm"
           >
-            <Quote className="mx-auto mb-4 text-blue-300" size={32} />
-            <p className="text-lg font-medium leading-relaxed text-slate-700">
+            <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-blue-50">
+              <Quote className="text-blue-400" size={22} />
+            </div>
+            <p className="text-xl font-medium leading-relaxed text-slate-700">
               &ldquo;{testimonial.quote}&rdquo;
             </p>
-            <div className="mt-4 flex items-center justify-center gap-1 text-amber-400">
+            <div className="mt-5 flex items-center justify-center gap-1 text-amber-400">
               {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} size={16} fill="currentColor" strokeWidth={0} />
+                <Star key={i} size={18} fill="currentColor" strokeWidth={0} />
               ))}
             </div>
-            <p className="mt-2 text-sm font-bold text-slate-500">{testimonial.author}</p>
+            <p className="mt-3 text-sm font-bold text-slate-400">{testimonial.author}</p>
           </motion.div>
         </div>
       </section>
@@ -640,10 +651,10 @@ export default function Home() {
       <PricingTable />
 
       {/* 도입 문의 CTA */}
-      <section id="contact" className="relative scroll-mt-20 overflow-hidden bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-950 py-20">
-        <div className="pointer-events-none absolute -top-20 left-10 h-72 w-72 rounded-full bg-violet-400/20 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 right-0 h-96 w-96 rounded-full bg-sky-400/20 blur-3xl" />
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-400/10 blur-3xl" />
+      <section id="contact" className="grain-overlay relative scroll-mt-20 overflow-hidden bg-[#04091E] py-24">
+        <div className="pointer-events-none absolute -top-32 left-10 h-[500px] w-[500px] rounded-full bg-blue-600/15 blur-[120px]" />
+        <div className="pointer-events-none absolute -bottom-20 right-0 h-[500px] w-[500px] rounded-full bg-indigo-600/15 blur-[120px]" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-600/10 blur-[80px]" />
 
         <motion.div
           initial="hidden"
@@ -651,40 +662,44 @@ export default function Home() {
           viewport={{ once: true, amount: 0.3 }}
           variants={stagger}
           className="relative mx-auto max-w-2xl px-6 text-center"
+          style={{ zIndex: 2 }}
         >
+          <motion.span variants={fadeUp} className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/8 px-4 py-1.5 text-sm font-semibold text-blue-300">
+            기관 도입 상담
+          </motion.span>
           <motion.h2
             variants={fadeUp}
-            className="text-3xl font-black tracking-tight text-white md:text-4xl"
+            className="text-4xl font-black tracking-tight text-white md:text-5xl"
           >
             지금 바로, 우리 기관에 맞는
             <br />
-            플랜을 상담받아보세요
+            <span className="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">플랜을 상담받아보세요</span>
           </motion.h2>
-          <motion.p variants={fadeUp} className="mt-4 text-lg text-blue-100">
+          <motion.p variants={fadeUp} className="mt-5 text-lg leading-relaxed text-slate-400">
             전문 컨설턴트가 기관 규모와 운영 형태에 맞는 최적의 플랜을 안내해드립니다.
           </motion.p>
 
           <motion.div
             variants={fadeUp}
-            className="mt-10 grid gap-4 text-left sm:grid-cols-3"
+            className="mt-10 grid gap-3 text-left sm:grid-cols-3"
           >
             {onboardingSteps.map((step, i) => (
               <div
                 key={step.title}
-                className="rounded-2xl border border-white/25 bg-white/10 p-4 shadow-lg shadow-blue-950/20 backdrop-blur-xl transition-colors hover:bg-white/15"
+                className="rounded-2xl border border-white/8 bg-white/6 p-5 backdrop-blur-sm transition-colors hover:bg-white/10"
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-xs font-bold text-blue-700">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white shadow-md shadow-blue-900/40">
                   {i + 1}
                 </span>
-                <p className="mt-2 text-sm font-bold text-white">{step.title}</p>
-                <p className="mt-1 text-xs leading-relaxed text-blue-100">{step.desc}</p>
+                <p className="mt-3 text-sm font-bold text-white">{step.title}</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-400">{step.desc}</p>
               </div>
             ))}
           </motion.div>
 
           <motion.div
             variants={fadeUp}
-            className="mt-10 rounded-3xl border border-white/40 bg-white/90 p-6 text-left shadow-2xl shadow-blue-950/30 backdrop-blur-2xl sm:p-8"
+            className="mt-10 rounded-3xl border border-white/10 bg-white/95 p-7 text-left shadow-2xl shadow-black/40 backdrop-blur-2xl sm:p-9"
           >
             {inquiryState.status === 'success' ? (
               <div className="flex flex-col items-center gap-3 py-6 text-center">
@@ -786,27 +801,27 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="relative overflow-hidden bg-slate-950 text-slate-300">
-        <div className="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-violet-500/10 blur-3xl" />
+      <footer className="relative overflow-hidden bg-[#07091A] text-slate-400">
+        <div className="pointer-events-none absolute -top-32 left-1/4 h-80 w-80 rounded-full bg-blue-600/8 blur-[80px]" />
+        <div className="pointer-events-none absolute -bottom-32 right-1/4 h-80 w-80 rounded-full bg-violet-600/8 blur-[80px]" />
 
         <div className="relative mx-auto max-w-6xl px-6 py-16">
-          <div className="grid gap-10 md:grid-cols-4">
+          <div className="grid gap-12 md:grid-cols-4">
             <div>
               <Image
                 src="/images/logo-stacked.png"
                 alt="소예키즈"
                 width={200}
                 height={200}
-                className="h-14 w-auto"
+                className="h-14 w-auto opacity-90"
               />
-              <p className="mt-4 text-sm leading-relaxed text-slate-400">
+              <p className="mt-4 text-sm leading-relaxed text-slate-500">
                 놀이, 예술, AI 분석이 결합된 유치원 대상 예술교육 솔루션
               </p>
             </div>
 
             <div>
-              <p className="mb-4 text-sm font-bold text-white">바로가기</p>
+              <p className="mb-5 text-xs font-bold uppercase tracking-widest text-slate-500">바로가기</p>
               <ul className="space-y-3 text-sm text-slate-400">
                 <li><Link href="/products" className="hover:text-white">상품 소개서</Link></li>
                 <li><Link href="/features" className="hover:text-white">기능 소개</Link></li>
@@ -818,8 +833,8 @@ export default function Home() {
             </div>
 
             <div>
-              <p className="mb-4 text-sm font-bold text-white">상품</p>
-              <ul className="space-y-3 text-sm text-slate-400">
+              <p className="mb-5 text-xs font-bold uppercase tracking-widest text-slate-500">상품</p>
+              <ul className="space-y-3 text-sm text-slate-500">
                 <li><a href="#products" className="hover:text-white">밸런스팩</a></li>
                 <li><a href="#products" className="hover:text-white">아트케어팩</a></li>
                 <li><a href="#products" className="hover:text-white">스마트 아트&플레이</a></li>
@@ -827,8 +842,8 @@ export default function Home() {
             </div>
 
             <div>
-              <p className="mb-4 text-sm font-bold text-white">고객지원</p>
-              <ul className="space-y-3 text-sm text-slate-400">
+              <p className="mb-5 text-xs font-bold uppercase tracking-widest text-slate-500">고객지원</p>
+              <ul className="space-y-3 text-sm text-slate-500">
                 <li><a href="#" className="hover:text-white">이용약관</a></li>
                 <li><a href="#" className="hover:text-white">개인정보처리방침</a></li>
                 <li><a href="#contact" className="hover:text-white">문의하기</a></li>
@@ -836,7 +851,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-12 flex flex-col gap-4 border-t border-white/6 pt-8 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; 2026 SOYESKIDS. All rights reserved.</p>
             <div className="flex flex-wrap items-center gap-3">
               <a
