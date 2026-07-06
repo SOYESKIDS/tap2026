@@ -319,7 +319,7 @@ export default function Home() {
                 <a
                   href="#contact"
                   onClick={() => setMenuOpen(false)}
-                  className="rounded-full bg-gradient-to-b from-blue-600 to-blue-800 px-6 py-2.5 text-center text-sm font-bold text-white"
+                  className="rounded-full bg-slate-900 px-6 py-2.5 text-center text-sm font-bold text-white transition-colors hover:bg-slate-800"
                 >
                   기관 도입 상담
                 </a>
@@ -334,12 +334,13 @@ export default function Home() {
       <ProductsSection />
 
       {/* 실제 수업 현장 갤러리 */}
-      <section className="grain-overlay relative overflow-hidden bg-[#070B1C] py-28">
+      <section className="relative overflow-hidden bg-[#070B1C] py-28">
+        <div className="grain" aria-hidden />
         <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-blue-600/15 blur-[100px]" />
         <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-violet-600/15 blur-[100px]" />
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-600/10 blur-3xl" />
 
-        <div className="relative mx-auto max-w-6xl px-6" style={{ zIndex: 2 }}>
+        <div className="relative mx-auto max-w-6xl px-6">
           <motion.div
             initial="hidden"
             whileInView="show"
@@ -651,7 +652,8 @@ export default function Home() {
       <PricingTable />
 
       {/* 도입 문의 CTA */}
-      <section id="contact" className="grain-overlay relative scroll-mt-20 overflow-hidden bg-[#04091E] py-24">
+      <section id="contact" className="relative scroll-mt-20 overflow-hidden bg-[#04091E] py-24">
+        <div className="grain" aria-hidden />
         <div className="pointer-events-none absolute -top-32 left-10 h-[500px] w-[500px] rounded-full bg-blue-600/15 blur-[120px]" />
         <div className="pointer-events-none absolute -bottom-20 right-0 h-[500px] w-[500px] rounded-full bg-indigo-600/15 blur-[120px]" />
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-600/10 blur-[80px]" />
@@ -662,7 +664,6 @@ export default function Home() {
           viewport={{ once: true, amount: 0.3 }}
           variants={stagger}
           className="relative mx-auto max-w-2xl px-6 text-center"
-          style={{ zIndex: 2 }}
         >
           <motion.span variants={fadeUp} className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/8 px-4 py-1.5 text-sm font-semibold text-blue-300">
             기관 도입 상담
@@ -699,15 +700,30 @@ export default function Home() {
 
           <motion.div
             variants={fadeUp}
-            className="mt-10 rounded-3xl border border-white/10 bg-white/95 p-7 text-left shadow-2xl shadow-black/40 backdrop-blur-2xl sm:p-9"
+            className="mt-10 rounded-3xl border border-white/10 bg-white/96 p-7 text-left shadow-2xl shadow-black/50 backdrop-blur-2xl sm:p-9"
           >
             {inquiryState.status === 'success' ? (
-              <div className="flex flex-col items-center gap-3 py-6 text-center">
-                <CheckCircle2 className="text-blue-600" size={40} />
-                <p className="font-bold text-slate-800">{inquiryState.message}</p>
-              </div>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+                className="flex flex-col items-center gap-4 py-8 text-center"
+              >
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 ring-4 ring-blue-100">
+                  <CheckCircle2 className="text-blue-600" size={30} />
+                </div>
+                <div>
+                  <p className="text-lg font-bold text-slate-900">상담 신청 완료!</p>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-500">{inquiryState.message}</p>
+                </div>
+              </motion.div>
             ) : (
               <form action={formAction} className="space-y-4">
+                <div className="mb-6">
+                  <h3 className="text-xl font-bold text-slate-900">도입 상담 신청</h3>
+                  <p className="mt-1 text-sm text-slate-500">담당자가 1~2 영업일 내에 연락드립니다.</p>
+                </div>
+
                 <input
                   type="text"
                   name="company_site"
@@ -728,7 +744,7 @@ export default function Home() {
                     name="institutionName"
                     required
                     placeholder="OO유치원"
-                    className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all duration-200 focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-500/10"
                   />
                 </div>
 
@@ -745,7 +761,7 @@ export default function Home() {
                       name="contactName"
                       required
                       placeholder="홍길동"
-                      className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-500"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all duration-200 focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-500/10"
                     />
                   </div>
                   <div>
@@ -761,7 +777,7 @@ export default function Home() {
                       type="tel"
                       required
                       placeholder="010-0000-0000"
-                      className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-500"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all duration-200 focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-500/10"
                     />
                   </div>
                 </div>
@@ -778,7 +794,7 @@ export default function Home() {
                     name="message"
                     rows={3}
                     placeholder="궁금하신 점을 남겨주세요"
-                    className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-500"
+                    className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all duration-200 focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-500/10"
                   />
                 </div>
 
@@ -789,7 +805,7 @@ export default function Home() {
                 <button
                   type="submit"
                   disabled={pending}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-blue-600 to-blue-800 px-6 py-3.5 font-bold text-white shadow-md shadow-blue-900/25 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-900/30 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-4 font-bold text-white shadow-md shadow-slate-900/20 transition-all hover:-translate-y-0.5 hover:bg-slate-800 hover:shadow-lg hover:shadow-slate-900/25 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                 >
                   {pending ? '신청 중...' : '도입 상담 신청하기'}
                   {!pending && <ArrowRight size={18} />}
@@ -823,30 +839,30 @@ export default function Home() {
             <div>
               <p className="mb-5 text-xs font-bold uppercase tracking-widest text-slate-500">바로가기</p>
               <ul className="space-y-3 text-sm text-slate-400">
-                <li><Link href="/products" className="hover:text-white">상품 소개서</Link></li>
-                <li><Link href="/features" className="hover:text-white">기능 소개</Link></li>
-                <li><Link href="/about" className="hover:text-white">서비스 소개</Link></li>
-                <li><Link href="/pricing" className="hover:text-white">가격 안내</Link></li>
-                <li><Link href="/admin" className="hover:text-white">AI 분석 구조</Link></li>
-                <li><a href="#contact" className="hover:text-white">도입 문의</a></li>
+                <li><Link href="/products" className="transition-colors duration-200 hover:text-slate-200">상품 소개서</Link></li>
+                <li><Link href="/features" className="transition-colors duration-200 hover:text-slate-200">기능 소개</Link></li>
+                <li><Link href="/about" className="transition-colors duration-200 hover:text-slate-200">서비스 소개</Link></li>
+                <li><Link href="/pricing" className="transition-colors duration-200 hover:text-slate-200">가격 안내</Link></li>
+                <li><Link href="/admin" className="transition-colors duration-200 hover:text-slate-200">AI 분석 구조</Link></li>
+                <li><a href="#contact" className="transition-colors duration-200 hover:text-slate-200">도입 문의</a></li>
               </ul>
             </div>
 
             <div>
               <p className="mb-5 text-xs font-bold uppercase tracking-widest text-slate-500">상품</p>
               <ul className="space-y-3 text-sm text-slate-500">
-                <li><a href="#products" className="hover:text-white">밸런스팩</a></li>
-                <li><a href="#products" className="hover:text-white">아트케어팩</a></li>
-                <li><a href="#products" className="hover:text-white">스마트 아트&플레이</a></li>
+                <li><a href="#products" className="transition-colors duration-200 hover:text-slate-200">밸런스팩</a></li>
+                <li><a href="#products" className="transition-colors duration-200 hover:text-slate-200">아트케어팩</a></li>
+                <li><a href="#products" className="transition-colors duration-200 hover:text-slate-200">스마트 아트&플레이</a></li>
               </ul>
             </div>
 
             <div>
               <p className="mb-5 text-xs font-bold uppercase tracking-widest text-slate-500">고객지원</p>
               <ul className="space-y-3 text-sm text-slate-500">
-                <li><a href="#" className="hover:text-white">이용약관</a></li>
-                <li><a href="#" className="hover:text-white">개인정보처리방침</a></li>
-                <li><a href="#contact" className="hover:text-white">문의하기</a></li>
+                <li><a href="#" className="transition-colors duration-200 hover:text-slate-200">이용약관</a></li>
+                <li><a href="#" className="transition-colors duration-200 hover:text-slate-200">개인정보처리방침</a></li>
+                <li><a href="#contact" className="transition-colors duration-200 hover:text-slate-200">문의하기</a></li>
               </ul>
             </div>
           </div>

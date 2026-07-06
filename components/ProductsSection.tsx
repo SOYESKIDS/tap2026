@@ -6,13 +6,13 @@ import { Brain, ChevronRight, Gauge, HeartHandshake, Rocket, Scale } from 'lucid
 import { ProductCard, type Product } from '@/components/ProductCard';
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.25, 0.1, 0.25, 1] } },
 };
 
 const stagger: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.12 } },
+  show: { transition: { staggerChildren: 0.1 } },
 };
 
 const products: Product[] = [
@@ -76,66 +76,67 @@ const products: Product[] = [
 
 export function ProductsSection() {
   return (
-    <section id="products" className="relative scroll-mt-20 overflow-hidden px-6 py-24">
-      <div className="pointer-events-none absolute -left-20 top-0 h-72 w-72 rounded-full bg-sky-200/30 blur-3xl" />
-      <div className="pointer-events-none absolute right-0 top-1/4 h-80 w-80 rounded-full bg-violet-200/30 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-indigo-200/20 blur-3xl" />
+    <section id="products" className="relative scroll-mt-20 overflow-hidden bg-gradient-to-b from-white via-[#F8FAFF] to-white px-6 py-28">
+      <div className="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-sky-200/20 blur-[100px]" />
+      <div className="pointer-events-none absolute right-0 top-1/4 h-96 w-96 rounded-full bg-violet-200/20 blur-[100px]" />
+      <div className="pointer-events-none absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-indigo-200/15 blur-[80px]" />
 
       <div className="relative mx-auto max-w-6xl">
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.3 }}
-        variants={stagger}
-        className="mx-auto mb-16 max-w-2xl text-center"
-      >
-        <motion.span
-          variants={fadeUp}
-          className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/60 px-4 py-1.5 text-sm font-semibold text-blue-700 shadow-sm backdrop-blur-xl"
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={stagger}
+          className="mx-auto mb-16 max-w-2xl text-center"
         >
-          <Rocket size={16} /> 상품 안내
-        </motion.span>
-        <motion.h2
-          variants={fadeUp}
-          className="text-3xl font-black tracking-tight text-slate-900 md:text-4xl"
-        >
-          우리 기관에 맞는 플랜을 선택하세요
-        </motion.h2>
-        <motion.p variants={fadeUp} className="mt-4 text-lg text-slate-500">
-          기본 예술 활동부터 AI 성장 분석까지, 3단계 솔루션으로 확장하세요.
-        </motion.p>
-        <motion.div variants={fadeUp}>
-          <Link
-            href="/pricing"
-            className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-600 hover:underline"
+          <motion.span
+            variants={fadeUp}
+            className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200/50 bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700"
           >
-            플랜별 기능 비교표 자세히 보기 <ChevronRight size={16} />
-          </Link>
+            <Rocket size={14} className="text-blue-500" /> 상품 안내
+          </motion.span>
+          <motion.h2
+            variants={fadeUp}
+            className="text-4xl font-black tracking-tight text-slate-900 md:text-5xl"
+          >
+            우리 기관에 맞는
+            <br />
+            <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">플랜을 선택하세요</span>
+          </motion.h2>
+          <motion.p variants={fadeUp} className="mt-5 text-lg leading-relaxed text-slate-500">
+            기본 예술 활동부터 AI 성장 분석까지, 3단계 솔루션으로 확장하세요.
+          </motion.p>
+          <motion.div variants={fadeUp}>
+            <Link
+              href="/pricing"
+              className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-600 hover:underline"
+            >
+              플랜별 기능 비교표 자세히 보기 <ChevronRight size={15} />
+            </Link>
+          </motion.div>
         </motion.div>
-      </motion.div>
 
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={stagger}
-        className="grid items-start gap-8 md:grid-cols-3"
-      >
-        {products.map((product) => (
-          <ProductCard key={product.name} product={product} />
-        ))}
-      </motion.div>
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={stagger}
+          className="grid items-start gap-8 md:grid-cols-3"
+        >
+          {products.map((product) => (
+            <ProductCard key={product.name} product={product} />
+          ))}
+        </motion.div>
 
-      <motion.p
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        variants={fadeUp}
-        className="mt-10 flex items-center justify-center gap-2 text-center text-sm text-slate-400"
-      >
-        <Gauge size={16} /> 정확한 이용료는 기관 규모와 운영 형태에 따라 맞춤
-        안내드립니다.
-      </motion.p>
+        <motion.p
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          variants={fadeUp}
+          className="mt-10 flex items-center justify-center gap-2 text-center text-sm text-slate-400"
+        >
+          <Gauge size={15} /> 정확한 이용료는 기관 규모와 운영 형태에 따라 맞춤 안내드립니다.
+        </motion.p>
       </div>
     </section>
   );
